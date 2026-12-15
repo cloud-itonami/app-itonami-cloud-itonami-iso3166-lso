@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-lso
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.lesothomarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-lso")
+  (:iri-base "https://itonami.cloud/ns/lesotho-market-entry-compliance#")
+
+  (class :lesotho-market-entry-compliance/SupplierRegistration
+    (:extends [:kotoba/Resource])
+    (:implements [:lesotho-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :lesotho-market-entry-compliance/entityId)
+    (:required [:lesotho-market-entry-compliance/entityId :lesotho-market-entry-compliance/registrationNumber :lesotho-market-entry-compliance/legalName :lesotho-market-entry-compliance/taxpayerIdentificationNumber :lesotho-market-entry-compliance/registrationDate :lesotho-market-entry-compliance/isActive])
+    (:invariant "A SupplierRegistration cannot be created unless a valid CompanyRegistration with a filed TIN exists.")
+    (:meaning "Enforces the governor contract for supplier registration lifecycle, ensuring TIN and company registration prerequisites are satisfied before"))
+
+  (class :lesotho-market-entry-compliance/ContractorCategory
+    (:extends [:kotoba/Resource])
+    (:implements [:lesotho-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :lesotho-market-entry-compliance/entityId)
+    (:required [:lesotho-market-entry-compliance/entityId :lesotho-market-entry-compliance/categoryCode :lesotho-market-entry-compliance/registrationFee :lesotho-market-entry-compliance/minimumCapacity :lesotho-market-entry-compliance/isActive])
+    (:invariant "A SupplierRegistration must hold at least one active ContractorCategory assignment before being eligible for procurement engagements.")
+    (:meaning "Models the contractor registration category fee gate (A=2000/B=1500/C=500/D=300) as a precondition for engagement eligibility."))
+
+  (class :lesotho-market-entry-compliance/ProcurementPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:lesotho-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :lesotho-market-entry-compliance/entityId)
+    (:required [:lesotho-market-entry-compliance/entityId :lesotho-market-entry-compliance/planReference :lesotho-market-entry-compliance/publishingEntity :lesotho-market-entry-compliance/publicationDate :lesotho-market-entry-compliance/estimatedValue :lesotho-market-entry-compliance/isPublished])
+    (:invariant "A ProcurementPlan must reference at least one active StatuteCitation before publication is permitted.")
+    (:meaning "Governs the publication lifecycle of procurement plans under the Public Procurement Regulations 2007."))
+
+  (class :lesotho-market-entry-compliance/CompanyRegistration
+    (:extends [:kotoba/Resource])
+    (:implements [:lesotho-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :lesotho-market-entry-compliance/entityId)
+    (:required [:lesotho-market-entry-compliance/entityId :lesotho-market-entry-compliance/companyNumber :lesotho-market-entry-compliance/registeredName :lesotho-market-entry-compliance/incorporationDate :lesotho-market-entry-compliance/registrationChannel :lesotho-market-entry-compliance/isActive])
+    (:invariant "A CompliancePhase with phaseOrder N cannot be completed unless all phases with order < N are also completed.")
+    (:meaning "Enforces sequential ordering of compliance phases within a supplier registration workflow, preventing phase skipping or out-of-order complet"))
+
+  (class :lesotho-market-entry-compliance/CompliancePhase
+    (:extends [:kotoba/Resource])
+    (:implements [:lesotho-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :lesotho-market-entry-compliance/entityId)
+    (:required [:lesotho-market-entry-compliance/entityId :lesotho-market-entry-compliance/phaseName :lesotho-market-entry-compliance/phaseOrder :lesotho-market-entry-compliance/startedAt :lesotho-market-entry-compliance/completedAt :lesotho-market-entry-compliance/isCompleted])
+    (:invariant "A StatuteCitation marked inactive must not be referenced by any active ProcurementPlan.")
+    (:meaning "Validates that cited statutes remain in force and that source URLs resolve to authoritative LesLII or government publications."))
+
+  (class :lesotho-market-entry-compliance/StatuteCitation
+    (:extends [:kotoba/Resource])
+    (:implements [:lesotho-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :lesotho-market-entry-compliance/entityId)
+    (:required [:lesotho-market-entry-compliance/entityId :lesotho-market-entry-compliance/citationTitle :lesotho-market-entry-compliance/issuingAuthority :lesotho-market-entry-compliance/sourceUrl :lesotho-market-entry-compliance/effectiveDate :lesotho-market-entry-compliance/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A reference to a governing statute, regulation, or legal instrument cited in the compliance framework, sourced from LesLII or official government publications."))
+
+  (relation :lesotho-market-entry-compliance/supplierRegistrationHasContractorCategory
+    (:from :lesotho-market-entry-compliance/SupplierRegistration)
+    (:to :lesotho-market-entry-compliance/ContractorCategory)
+    (:foreign-key :lesotho-market-entry-compliance/entityId))
+
+  (relation :lesotho-market-entry-compliance/procurementPlanReferencesSupplierRegistration
+    (:from :lesotho-market-entry-compliance/ProcurementPlan)
+    (:to :lesotho-market-entry-compliance/SupplierRegistration)
+    (:foreign-key :lesotho-market-entry-compliance/entityId))
+
+  (relation :lesotho-market-entry-compliance/companyRegistrationSupportsSupplierRegistration
+    (:from :lesotho-market-entry-compliance/CompanyRegistration)
+    (:to :lesotho-market-entry-compliance/SupplierRegistration)
+    (:foreign-key :lesotho-market-entry-compliance/entityId))
+
+  (relation :lesotho-market-entry-compliance/supplierRegistrationHasCompliancePhases
+    (:from :lesotho-market-entry-compliance/SupplierRegistration)
+    (:to :lesotho-market-entry-compliance/CompliancePhase)
+    (:foreign-key :lesotho-market-entry-compliance/entityId))
+
+  (relation :lesotho-market-entry-compliance/statuteCitationGovernsProcurementPlan
+    (:from :lesotho-market-entry-compliance/StatuteCitation)
+    (:to :lesotho-market-entry-compliance/ProcurementPlan)
+    (:foreign-key :lesotho-market-entry-compliance/entityId))
+
+  (action :lesotho-market-entry-compliance/register-supplier-entity
+    (:target :lesotho-market-entry-compliance/SupplierRegistration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new supplier registration record in the procurement database, validating TIN and company registration prerequisites."))
+
+  (action :lesotho-market-entry-compliance/assign-contractor-category
+    (:target :lesotho-market-entry-compliance/ContractorCategory)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns or updates a contractor category (A/B/C/D) to a supplier registration, applying the gov.ls fee schedule gate."))
+
+  (action :lesotho-market-entry-compliance/publish-procurement-plan
+    (:target :lesotho-market-entry-compliance/ProcurementPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a procurement plan as published and triggers downstream supplier eligibility notifications."))
+
+  (action :lesotho-market-entry-compliance/advance-compliance-phase
+    (:target :lesotho-market-entry-compliance/CompliancePhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a compliance phase from in-progress to completed, enforcing phase ordering and governor contract checks."))
+
+  (action :lesotho-market-entry-compliance/validate-statute-currency
+    (:target :lesotho-market-entry-compliance/StatuteCitation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Checks whether a cited statute or regulation remains in force and flags any that have been amended or repealed."))
+
+)
