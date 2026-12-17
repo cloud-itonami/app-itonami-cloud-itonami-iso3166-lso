@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SupplierRegistration } from './SupplierRegistration.js';
+import type { Iso3166LsoSchemeEntry } from './Iso3166LsoSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,31 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ContractorCategory {
+export namespace Iso3166LsoReceipt {
   export type PropertyKeys =
-    | 'categoryCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'minimumCapacity'
-    | 'registrationFee'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly supplierRegistrations: $SingleLinkAccessor<SupplierRegistration>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166LsoSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CategoryCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly categoryCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,12 +58,6 @@ export namespace ContractorCategory {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,21 +70,39 @@ export namespace ContractorCategory {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MinimumCapacity'
+     *   display name: 'ReceiptId'
      */
-    readonly minimumCapacity: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationFee'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrationFee: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,38 +115,44 @@ export namespace ContractorCategory {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ContractorCategory, ContractorCategory.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166LsoReceipt, Iso3166LsoReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ContractorCategory.Props = keyof ContractorCategory.Props,
-  > = $Osdk.Instance<ContractorCategory, OPTIONS, K>;
+    K extends keyof Iso3166LsoReceipt.Props = keyof Iso3166LsoReceipt.Props,
+  > = $Osdk.Instance<Iso3166LsoReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ContractorCategory.Props = keyof ContractorCategory.Props,
+    K extends keyof Iso3166LsoReceipt.Props = keyof Iso3166LsoReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ContractorCategory extends $ObjectTypeDefinition {
+export interface Iso3166LsoReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ContractorCategory';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166LsoReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ContractorCategory.ObjectSet;
-    props: ContractorCategory.Props;
-    linksType: ContractorCategory.Links;
-    strictProps: ContractorCategory.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ContractorCategory';
-    description: 'A contractor registration category (A/B/C/D) defined by the gov.ls Contractors Registration Certificate fee schedule, serving as a gate for engagements seeking contractor registrat';
-    displayName: 'Contractor Category';
+    objectSet: Iso3166LsoReceipt.ObjectSet;
+    props: Iso3166LsoReceipt.Props;
+    linksType: Iso3166LsoReceipt.Links;
+    strictProps: Iso3166LsoReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166LsoReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-LSO.';
+    displayName: 'ISO3166-LSO Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,24 +160,24 @@ export interface ContractorCategory extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supplierRegistrations: $ObjectMetadata.Link<SupplierRegistration, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166LsoSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CategoryCode'
+       *   display name: 'CanonicalTargetId'
        */
-      categoryCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,12 +193,6 @@ export interface ContractorCategory extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,21 +205,39 @@ export interface ContractorCategory extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MinimumCapacity'
+       *   display name: 'ReceiptId'
        */
-      minimumCapacity: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationFee'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrationFee: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,22 +250,28 @@ export interface ContractorCategory extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ContractorCategory';
+    rid: 'ri.Iso3166LsoReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ContractorCategory = {
+export const Iso3166LsoReceipt = {
   type: 'object',
-  apiName: 'ContractorCategory',
+  apiName: 'Iso3166LsoReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ContractorCategory',
+    rid: 'ri.Iso3166LsoReceipt',
   },
-} satisfies ContractorCategory & { internalDoNotUseMetadata: { rid: string } } as ContractorCategory;
+} satisfies Iso3166LsoReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166LsoReceipt;
